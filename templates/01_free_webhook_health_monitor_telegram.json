@@ -1,0 +1,127 @@
+{
+  "name": "Free Starter - Webhook Health Monitor & Telegram Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "sched-15m",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const endpoints = [\n  { name: 'Storefront', url: $env.MONITOR_URL_1 || 'https://cuongluu6.gumroad.com/', maxMs: 5000 },\n  { name: 'n8n Healthz', url: $env.MONITOR_URL_2 || 'https://httpbin.org/status/200', maxMs: 3000 }\n];\nreturn endpoints.map(ep => ({ json: ep }));"
+      },
+      "id": "code-targets",
+      "name": "Define Target Endpoints",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 10000,
+          "fullResponse": true
+        }
+      },
+      "id": "http-probe",
+      "name": "Probe Endpoint Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst targets = $('Define Target Endpoints').all();\nconst results = items.map((item, idx) => {\n  const target = targets[idx]?.json || { name: 'Endpoint', url: '', maxMs: 5000 };\n  const statusCode = item.json?.statusCode || item.json?.error?.status || 0;\n  const errMsg = item.json?.error?.message || '';\n  const isDown = statusCode < 200 || statusCode >= 400 || Boolean(errMsg);\n  return {\n    json: {\n      name: target.name,\n      url: target.url,\n      statusCode,\n      errMsg,\n      isDown,\n      checkedAt: new Date().toISOString()\n    }\n  };\n});\nreturn results;"
+      },
+      "id": "code-evaluate",
+      "name": "Evaluate Health Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.isDown }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "if-down",
+      "name": "IF Endpoint Down",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1140, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || 'YOUR_TELEGRAM_CHAT_ID' }}",
+        "text": "={{ `ALERT: ${$json.name} is DOWN!\\nURL: ${$json.url}\\nStatus: ${$json.statusCode}\\nError: ${$json.errMsg || 'HTTP Error'}\\nTime: ${$json.checkedAt}` }}",
+        "additionalFields": {}
+      },
+      "id": "tg-down-alert",
+      "name": "Send Telegram Incident Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1380, 220]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.ALERT_EMAIL || 'you@yourdomain.com' }}",
+        "subject": "={{ `[DOWNTIME ALERT] ${$json.name} (${$json.statusCode})` }}",
+        "message": "={{ `Monitor detected downtime at ${$json.checkedAt}.\\n\\nTarget: ${$json.url}\\nStatus Code: ${$json.statusCode}\\nDetails: ${$json.errMsg || 'Non-2xx/3xx response'}` }}",
+        "options": {}
+      },
+      "id": "gmail-down-alert",
+      "name": "Send Gmail Incident Backup",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1380, 380]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [[{"node": "Define Target Endpoints", "type": "main", "index": 0}]]
+    },
+    "Define Target Endpoints": {
+      "main": [[{"node": "Probe Endpoint Status", "type": "main", "index": 0}]]
+    },
+    "Probe Endpoint Status": {
+      "main": [[{"node": "Evaluate Health Status", "type": "main", "index": 0}]]
+    },
+    "Evaluate Health Status": {
+      "main": [[{"node": "IF Endpoint Down", "type": "main", "index": 0}]]
+    },
+    "IF Endpoint Down": {
+      "main": [
+        [
+          {"node": "Send Telegram Incident Alert", "type": "main", "index": 0},
+          {"node": "Send Gmail Incident Backup", "type": "main", "index": 0}
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}

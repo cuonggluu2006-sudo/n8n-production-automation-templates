@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuong Luu — n8n Automation, AI Lead Agents &amp; $0/mo Google Workspace Systems</title>
+  <meta name="description" content="Production n8n workflow JSON templates, AI lead qualification agents, Zapier/Make migrations, and $0/mo Google Sheets automation bots. Save 60-90% on automation SaaS." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 20px 80px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      font-size: 13px; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin-bottom: 14px; }
+    .subtitle { color: var(--muted); font-size: 18px; max-width: 740px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 15px; transition: opacity .15s;
+    }
+    .btn:hover { opacity: .9; }
+    .btn-primary { background: var(--accent); color: #06121f; }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-emerald { background: var(--emerald); color: #041d15; }
+
+    section { margin-top: 48px; }
+    h2 { font-size: 24px; margin-bottom: 16px; }
+    .calc-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .metric {
+      background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center;
+    }
+    .metric small { display: block; color: var(--muted); font-size: 12px; }
+    .metric strong { font-size: 20px; color: var(--text); }
+    .metric.save strong { color: var(--emerald); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.featured { border-color: var(--emerald); box-shadow: 0 0 0 1px rgba(16,185,129,0.25); }
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .04em; color: var(--amber); margin-bottom: 8px;
+    }
+    .card.featured .tag { color: var(--emerald); }
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .price { font-size: 22px; font-weight: 700; }
+    .strike { font-size: 14px; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+
+    footer {
+      margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 14px;
+    }
+    a.inline { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">n8n Workflow Engineering • AI Lead Agents • Google Apps Script</span>
+      <h1>Cut Zapier &amp; Make Bills by 60–90% Without Losing Reliability</h1>
+      <p class="subtitle">
+        Production-ready n8n JSON templates (with 4xx validation, deduplication, retry backoff &amp; dead-letter alerting),
+        OpenAI/Gemini lead qualification agents, and $0/mo Google Sheets bots built for agencies &amp; SMEs.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-emerald" href="https://cuongluu6.gumroad.com/l/complete-sme-automation-bundle" target="_blank" rel="noopener">Get Mega-Bundle ($39 — Save $48)</a>
+        <a class="btn btn-primary" href="https://cuongluu6.gumroad.com/l/free-n8n-starter-kit-webhook-monitor" target="_blank" rel="noopener">Download Free Starter Kit ($0+)</a>
+        <a class="btn btn-secondary" href="mailto:cuonggluu.2006@gmail.com?subject=Custom%20n8n%20Automation%20Inquiry">Hire for Custom Build ($99+)</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Interactive Zapier / Make &rarr; Self-Hosted n8n Savings Calculator</h2>
+      <div class="calc-box">
+        <div>
+          <label for="tasks"><strong>Monthly Automated Tasks:</strong> <span id="tasksLabel">50,000</span> tasks/mo</label>
+          <input id="tasks" type="range" min="5000" max="200000" step="5000" value="50000" />
+          <p style="color: var(--muted); font-size: 13px; margin-top: 8px;">
+            Slide to estimate your annual SaaS savings by moving multi-step Zaps &amp; webhooks onto your own n8n instance.
+          </p>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <small>Typical Zapier / Make</small>
+            <strong id="zapCost">$350/mo</strong>
+          </div>
+          <div class="metric">
+            <small>Self-Hosted n8n VPS</small>
+            <strong id="n8nCost">$12/mo</strong>
+          </div>
+          <div class="metric save">
+            <small>Est. Annual Savings</small>
+            <strong id="annualSave">$4,056/yr</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Production Template Packs &amp; Systems</h2>
+      <div class="grid">
+        <div class="card featured">
+          <div>
+            <span class="tag">Best Value • Save $48</span>
+            <h3>Complete SME &amp; Agency Automation Mega-Bundle</h3>
+            <p>All 4 paid packs combined: 9 importable n8n JSON workflows (Lead CRM, Error-Handling Migration Kit, OpenAI/Gemini AI Lead Agents) + $0/mo E-Com Profit &amp; ROAS Sheets Bot.</p>
+          </div>
+          <div class="price-row">
+            <div><span class="strike">$87</span><span class="price">$39</span></div>
+            <a class="btn btn-emerald" href="https://cuongluu6.gumroad.com/l/complete-sme-automation-bundle" target="_blank" rel="noopener">Get Bundle</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">New Release • AI Agents</span>
+            <h3>AI Lead Qualification &amp; Auto-Reply Agent Pack</h3>
+            <p>3 AI n8n JSONs supporting OpenAI &amp; Gemini: Inbound Lead Scorer (Tier A/B/C + CRM upsert), Human-Safe Gmail Draft Triage, and Pre-Call Website Research Brief.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$29</span>
+            <a class="btn btn-primary" href="https://cuongluu6.gumroad.com/l/n8n-ai-lead-qualification-agent-pack" target="_blank" rel="noopener">I want this</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Reliability &amp; Migration</span>
+            <h3>Zapier &amp; Make to n8n Migration Kit</h3>
+            <p>Node mapping cheat sheet + 3 fault-tolerant workflows: Global Dead-Letter Error Handler, HMAC-Secured Webhook Router with Retry, and Rate-Limited Batch Sync.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$24</span>
+            <a class="btn btn-primary" href="https://cuongluu6.gumroad.com/l/zapier-make-to-n8n-migration-kit" target="_blank" rel="noopener">I want this</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Core SME Pipeline</span>
+            <h3>n8n SME Lead CRM &amp; Daily Report Bot Pack</h3>
+            <p>3 workflows: Multi-channel Webhook Lead Capture + Phone/Email Anti-Duplicate Upsert, Auto Follow-Up Reminder Engine, and Daily Executive KPI Digest.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$19</span>
+            <a class="btn btn-primary" href="https://cuongluu6.gumroad.com/l/n8n-sme-automation-pack" target="_blank" rel="noopener">I want this</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">$0/mo Google Workspace</span>
+            <h3>E-Commerce &amp; Agency Net Profit + ROAS Sheets Bot</h3>
+            <p>Complete 3-tab Google Sheets financial tracker (Orders, Ad Spend, Net Profit/MER/ROAS) + automated Google Apps Script daily P&amp;L email summary bot.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$15</span>
+            <a class="btn btn-primary" href="https://cuongluu6.gumroad.com/l/ecom-profit-roas-sheets-bot" target="_blank" rel="noopener">I want this</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Free Open-Source Starter</span>
+            <h3>Free n8n Webhook Health Monitor &amp; Cost Blueprint</h3>
+            <p>Importable 15-minute endpoint health monitor workflow (Telegram + Gmail downtime alerts) + Zapier/Make savings breakdown. Pay $0 or tip what you want.</p>
+          </div>
+          <div class="price-row">
+            <span class="price">$0+</span>
+            <a class="btn btn-secondary" href="https://cuongluu6.gumroad.com/l/free-n8n-starter-kit-webhook-monitor" target="_blank" rel="noopener">Grab Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <strong>Luu Chi Cuong</strong> • Custom workflow sprints from $99+ &amp; migrations from $199+</div>
+      <div>
+        <a class="inline" href="https://cuongluu6.gumroad.com/" target="_blank" rel="noopener">Gumroad Storefront</a> •
+        <a class="inline" href="https://github.com/cuonggluu2006-sudo/n8n-production-automation-templates" target="_blank" rel="noopener">GitHub Repo</a> •
+        <a class="inline" href="mailto:cuonggluu.2006@gmail.com">cuonggluu.2006@gmail.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slider = document.getElementById('tasks');
+    const tasksLabel = document.getElementById('tasksLabel');
+    const zapCost = document.getElementById('zapCost');
+    const n8nCost = document.getElementById('n8nCost');
+    const annualSave = document.getElementById('annualSave');
+
+    function updateCalc() {
+      const t = Number(slider.value);
+      tasksLabel.textContent = t.toLocaleString('en-US');
+      const zapMonthly = Math.round(29 + (t / 1000) * 6.4);
+      const n8nMonthly = t <= 25000 ? 8 : t <= 100000 ? 12 : 20;
+      const yearly = Math.max(0, (zapMonthly - n8nMonthly) * 12);
+      zapCost.textContent = '$' + zapMonthly.toLocaleString('en-US') + '/mo';
+      n8nCost.textContent = '$' + n8nMonthly.toLocaleString('en-US') + '/mo';
+      annualSave.textContent = '$' + yearly.toLocaleString('en-US') + '/yr';
+    }
+    slider.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
